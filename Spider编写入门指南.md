@@ -10,7 +10,7 @@
 
 # 二、相关基础类
 
-`com.github.catvod.crawler.Spider`是Spider的基类，你需要继承该类，重写（override）其中的核心方法，来编写你的自定义Spider（一个Spider类对应一个站点）。
+`com.github.catvod.crawler.Spider`是Spider的基类，你需要继承该类，重写（override）其中的核心方法，来编写你的自定义Spider（一个Spider类对应一个站点），自定义的Spider要与Spider基类在同一个包下。
 
 # 三、Spider类下的各方法及返回数据格式
 
@@ -197,3 +197,46 @@
 - `vipFlags`: 含义未知，作者没用到过，暂时忽略，用到时再考虑完善这个吧。
 
 只有一个`url`属性需要返回，就不列json数据示例了，返回`Result.get().url(url).string()`即可。
+
+# 四、打包和配置
+
+实现了上述核心方法后，Spider就可以打包使用了。
+
+直接调用gradle的jar就能打包了，打包后，你会在build目录下得到一个`spider.jar`，同时得到一个该jar包的md5值。
+
+接下来是根据猫影视规则，编写一个可以被软件导入的json配置文件，并把jar包的地址设置在里面。
+
+以下是一个简洁的示例（假设我们为2个站点写了Spider类，分别为“YingShi01”和“YingShi02”，更多的站点就以此类推）：
+
+```json
+{
+    "spider": "http://你的网站地址/spider.jar;md5;该jar包的md5值",
+    "sites": [
+        {
+            "key": "YingShi01",
+            "name": "影视01",
+            "type": 3,
+            "api": "csp_YingShi01",
+            "searchable": 1
+        },
+        {
+            "key": "YingShi02",
+            "name": "影视02",
+            "type": 3,
+            "api": "csp_YingShi02",
+            "searchable": 1
+        }
+    ]
+}
+```
+
+其中：
+- `spider`：我们的jar包地址，除了网络地址之外，也可以设置为“file:///”开头的本地文件地址。至于md5部分，可以设置也可以省略，但推荐设置，可以提升性能。
+- `sites`：显示在软件中的影视站点列表
+    - `key`：站点key。可以任意设置，但要保证每个站点的key是唯一的；
+    - `name`：站点名称。可以任意设置；
+    - `type`：固定为3，对应的就是我们编写的Spider类型；
+    - `api`：用于反射调用Spider类。固定设置为“csp_类名”，比如Spider类名为“YingShi01”，就设置为“csp_YingShi01”；
+    - `searchable`：是否支持影视搜索。如果不支持影视搜索，可以设置为0，软件在搜索影视时就会略过该站点。
+
+另外，上面的一些资料中包含了带有注释的json，但仅仅是为了展示方便，在实际情况中大家不要在json文件中书写注释！json是一种数据交换格式，只应该包含数据结构（数组和对象），不应该包含非数据内容。虽然带有注释的json仍可被一些json库解析，但这归根结底是不符合其设计规范的，可能会导致问题。
