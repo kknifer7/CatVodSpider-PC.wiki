@@ -4,7 +4,7 @@
 
 一句话总结：猫影视/TVBox的自定义Spider是通过加载外部jar，通过反射来实例化jar包中的Spider类，并调用Spider对象下的方法实现的。
 
-我提供的PC端Spider模板项目：https://github.com/kknifer7/CatVodSpider-PC
+本模板项目可以与我的FreeBox播放器项目配合食用：https://github.com/kknifer7/FreeBox
 
 上述项目打包出的jar可以直接导入FreeBox使用，**仅供大家进行技术学习和研究，作者不认可、不支持任何侵犯版权、传播不健康信息或其他违反法律法规的行为，请大家在编写或执行爬虫程序之前，务必确保自己拥有目标数据的版权，或已获得了目标网站或App的官方授权。**
 
