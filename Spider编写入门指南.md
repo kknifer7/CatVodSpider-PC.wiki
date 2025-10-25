@@ -225,7 +225,7 @@
             "type": 3,
             "api": "csp_YingShi02",
             "searchable": 1,
-            "spider": "http://你的网站地址/xxx.jar;md5;该jar包的md5值",
+            "spider": "http://你的网站地址/xxx.jar;md5;该jar包的md5值"
         }
     ]
 }
