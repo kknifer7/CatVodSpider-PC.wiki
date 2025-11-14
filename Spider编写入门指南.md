@@ -1,5 +1,7 @@
 # 一、介绍
 
+> 视频教程已更新：https://www.bilibili.com/video/BV1qpCcBBE7S/
+
 本篇wiki主要整理网络中流传的CatVodSpider的编写方式、数据格式，需要阅读者有Java编程基础。
 
 一句话总结：猫影视/TVBox的自定义Spider是通过加载外部jar，通过反射来实例化jar包中的Spider类，并调用Spider对象下的方法实现的。
