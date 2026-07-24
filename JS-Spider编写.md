@@ -261,7 +261,7 @@ FreeBox专门提供针对脚本类Spider的热更新调试功能，从软件主�
 }
 ```
 
-大部分属性的编写方式和 [Java Spider](https://github.com/kknifer7/CatVodSpider-PC/wiki/Java-Spider%E7%BC%96%E5%86%99) 类似，其中要注意的是：
+大部分属性的编写方式和 [Java Spider](https://github.com/kknifer7/CatVodSpider-PC/wiki/Java-Spider%E7%BC%96%E5%86%99#%E5%9B%9B%E6%89%93%E5%8C%85%E5%92%8C%E9%85%8D%E7%BD%AE) 类似，其中要注意的是：
 
 - `spider`属性是给Java Spider使用的，我们编写的是JS，所以该属性不重要，不过仍需给一个可用的jar包地址（不可以空着）
 
