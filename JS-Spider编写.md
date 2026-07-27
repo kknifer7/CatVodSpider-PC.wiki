@@ -30,8 +30,8 @@
 /**
  * TVBox JS Spider 模板
  *
- * 必须实现: init, home, homeVod, category, detail, play, search
- * 可选实现: live, sniffer, isVideo, proxy, action, destroy
+ * 必须实现: init, home, category, detail, play, search
+ * 可选实现（目前FreeBox暂不支持这些调用，可以直接返回null）: homeVod, live, sniffer, isVideo, proxy, action, destroy
  */
 import { load, _ } from './lib/cat.js';
 
