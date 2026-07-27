@@ -79,14 +79,6 @@ async function home(filter) {
     });
 }
 
-async function homeVod() {
-    return JSON.stringify({
-        list: [
-            { vod_id: '1', vod_name: '电影 - 星际穿越', vod_pic: 'https://dummyimage.com/400x560/1a1a2e/ffffff&text=星际穿越', vod_remarks: '更新至4K' },
-        ],
-    });
-}
-
 async function category(tid, pg, filter, extend) {
     if (!pg || pg <= 0) pg = 1;
     return JSON.stringify({
@@ -143,6 +135,14 @@ async function search(wd, quick, pg) {
 }
 
 // ===== 可选方法 =====
+
+async function homeVod() {
+    return JSON.stringify({
+        list: [
+            { vod_id: '1', vod_name: '电影 - 星际穿越', vod_pic: 'https://dummyimage.com/400x560/1a1a2e/ffffff&text=星际穿越', vod_remarks: '更新至4K' },
+        ],
+    });
+}
 
 async function live(url) {
     return JSON.stringify({ url: url });
